@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ari itu — website
 
-## Getting Started
+Website ari itu (Internet · Tech · Useful Tools), dibangun dengan **Next.js 16** (App Router, Cache Components) dan di-hosting di **Vercel**.
 
-First, run the development server:
+## Menjalankan di laptop
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # cek build produksi
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Dari mana isi website diambil
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Semua teks, angka, video, tools, produk, FAQ dan refund diambil dari spreadsheet, satu tab per jenis data:
+`teks`, `profil`, `video`, `tools`, `produk`, `layanan`, `faq`, `refund`, `daftar`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. **Google Sheet** — kalau environment variable `SHEET_ID` diisi. Server membaca tiap tab sebagai CSV.
+2. **`data/<tab>.csv`** di repo ini — dipakai kalau `SHEET_ID` kosong, atau Google Sheet gagal dibaca.
 
-## Learn More
+Halaman dibuat statis dan **diperbarui otomatis tiap 5 menit**. Ubah isi Google Sheet, tunggu paling lama ±5 menit, lalu muat ulang halaman. Tidak perlu deploy ulang.
 
-To learn more about Next.js, take a look at the following resources:
+### Menyambungkan Google Sheet
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Impor `ari-itu-data.xlsx` ke Google Drive, lalu buka sebagai Google Sheet. Nama tiap tab harus tetap sama.
+2. Klik **Bagikan → Siapa saja yang memiliki link → Viewer**.
+3. Salin ID dari URL: `https://docs.google.com/spreadsheets/d/`**`INI_ID_NYA`**`/edit`
+4. Di Vercel: **Project → Settings → Environment Variables**, tambahkan `SHEET_ID` = ID tadi, lalu klik **Redeploy** satu kali.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Aturan isi tab (ringkas)
 
-## Deploy on Vercel
+| Tab | Isi |
+| --- | --- |
+| `teks` | Semua tulisan di website (`kunci` → `nilai`). `*kata*` jadi miring, baris baru jadi pindah baris. |
+| `profil` | Angka TikTok, bio, link TikTok, teks kontak, tanggal refund. |
+| `video` | Kartu video. Isi `link` dengan link video (`…/@itu.ari/video/angka`) supaya ada tombol play dan video diputar di kartu. `sampul` opsional: link gambar sampul. |
+| `tools`, `produk`, `layanan`, `faq`, `refund` | Satu baris = satu item. `tampil` = `ya`/`tidak`, `urutan` = angka. |
+| `daftar` | Langkah dan checklist (`grup`: `cara_beli`, `alur_kerja_sama`, `isi_brief`). |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Kalau semua baris sebuah bagian `tampil = tidak`, bagian itu disembunyikan.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deploy ke Vercel
+
+1. Push repo ini ke GitHub.
+2. Buka [vercel.com/new](https://vercel.com/new), pilih repo `ariitu`, lalu klik **Deploy**. Framework (Next.js) terdeteksi otomatis.
+3. Opsional, di **Settings → Environment Variables**:
+   - `SHEET_ID` — ID Google Sheet (lihat di atas).
+   - `NEXT_PUBLIC_SITE_URL` — alamat website final, misalnya `https://ariitu.vercel.app` atau domain sendiri. Dipakai untuk sitemap dan link preview.
+4. Domain sendiri: **Settings → Domains**.
+
+Setiap `git push` ke branch `main` otomatis membuat deploy baru.
+
+## Struktur
+
+```
+app/            halaman (/, /konten, /tools, /produk, /kerja-sama, /faq, /refund, /kontak)
+components/     header, footer, kartu video, daftar tools, blok bersama
+lib/content.ts  ambil data dari Google Sheet / CSV (server, di-cache 5 menit)
+lib/format.ts   format angka, link, dll. (dipakai server & browser)
+data/*.csv      salinan data cadangan
+public/assets   logo dan ilustrasi
+```

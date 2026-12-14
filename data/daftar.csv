@@ -1,0 +1,13 @@
+grup,urutan,tampil,judul,isi
+cara_beli,1,ya,Pilih produk,"Baca deskripsinya, lalu klik Beli atau Daftar."
+cara_beli,2,ya,Bayar di checkout,"Isi nama dan email dengan benar, lalu selesaikan pembayaran."
+cara_beli,3,ya,Cek email,Link akses dikirim ke emailmu setelah pembayaran terkonfirmasi.
+alur_kerja_sama,1,ya,Kirim brief,"DM di TikTok berisi produk, tujuan, dan timeline."
+alur_kerja_sama,2,ya,Diskusi konsep,"Kita sepakati angle video, poin penting, dan jadwal."
+alur_kerja_sama,3,ya,Produksi & review,"Aku buat videonya, kamu cek draf sebelum tayang."
+alur_kerja_sama,4,ya,Tayang,Video diunggah di @itu.ari sesuai jadwal yang disepakati.
+isi_brief,1,ya,Nama dan link produk atau layananmu,
+isi_brief,2,ya,"Tujuan kampanye: dikenal, dicoba, atau dibeli",
+isi_brief,3,ya,Target audiens yang ingin dijangkau,
+isi_brief,4,ya,Poin penting yang wajib disebut,
+isi_brief,5,ya,Timeline dan tanggal tayang yang diinginkan,

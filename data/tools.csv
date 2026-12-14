@@ -1,0 +1,6 @@
+urutan,tampil,nama,kategori,deskripsi,logo,link,label_link
+1,ya,ChatGPT,Asisten,"Asisten serbaguna untuk riset cepat, nulis draf, dan brainstorming ide konten.",openai,https://chatgpt.com,Coba gratis
+2,ya,Claude,Menulis,Partner nulis naskah panjang dan merapikan ide yang masih berantakan.,claude,https://claude.ai,Coba gratis
+3,ya,Remotion,Video coding,"Bikin video lewat kode React, cocok untuk motion graphic yang rapi dan bisa dipakai ulang.",remotion,https://www.remotion.dev,Coba gratis
+4,ya,HyperFrames,Video HTML,"Susun video dari HTML dan animasi, lalu render jadi MP4. Cepat untuk konten pendek.",hyperframes,https://github.com/heygen-com/hyperframes,Coba gratis
+5,ya,Gemini,Multimodal,"Asisten AI dari Google untuk riset, meringkas dokumen, dan mengolah gambar maupun video.",gemini,https://gemini.google.com,Coba gratis
