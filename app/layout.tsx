@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, JetBrains_Mono, Mulish } from "next/font/google";
 import { Footer, tiktokUrl } from "@/components/blocks";
 import Header from "@/components/Header";
+import Motion from "@/components/Motion";
 import { THEME_SCRIPT } from "@/components/ThemeToggle";
 import { Sprite } from "@/components/ui";
 import { getContent } from "@/lib/content";
@@ -42,6 +43,8 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="id" data-theme="light" className={`${serif.variable} ${mono.variable} ${sans.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        {/* Where the content came from: helps check the Google Sheet connection on the live site. */}
+        <meta name="ariitu-data" content={c.source} />
       </head>
       <body>
         <Sprite />
@@ -54,6 +57,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         />
         <main id="main">{children}</main>
         <Footer c={c} t={t} />
+        <Motion />
       </body>
     </html>
   );

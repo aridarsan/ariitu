@@ -456,3 +456,38 @@ ul { margin: 0; padding: 0; list-style: none; }
   .cta-band__inner { padding-block: 40px; }
   .cta-band .btn { width: 100%; }
 }
+
+/* =========================================================
+   SCROLL MOTION (GSAP, components/Motion.tsx)
+   GSAP animates these variables; they don't inherit, so nested
+   animated elements never multiply each other's fade.
+   ========================================================= */
+@property --m-o { syntax: "<number>"; inherits: false; initial-value: 1; }
+@property --m-y { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --m-p { syntax: "<length>"; inherits: false; initial-value: 0px; }
+
+html[data-motion] :is(
+  .hero__copy > *, .hero__art,
+  .page-head__copy, .section-head, .toolbar, .section-more, .scroll-hint,
+  .cta-band__inner, .collab__copy > *, .split > *, .service,
+  .footer__brand, .footer__col, .footer__bottom,
+  .video-grid > *, .tool-list > *, .product-grid > *, .steps > *, .faq > *, .prose > *,
+  .stats__inner > *, .link-cards > *, .checklist > *,
+  .hero__illo, .logo-card, .hero__art-sparkle, .hero__sparkle, .page-head__art, .collab__illo, .section-head__art img
+) {
+  opacity: var(--m-o);
+  translate: 0 calc(var(--m-y) + var(--m-p));
+}
+
+/* Before the script takes over, keep revealed blocks hidden so they don't flash. */
+html[data-motion]:not([data-motion-ready]) :is(
+  .hero__copy > *, .hero__art,
+  .page-head__copy, .section-head, .toolbar, .section-more, .scroll-hint,
+  .cta-band__inner, .collab__copy > *, .split > *, .service,
+  .footer__brand, .footer__col, .footer__bottom,
+  .video-grid > *, .tool-list > *, .product-grid > *, .steps > *, .faq > *, .prose > *,
+  .stats__inner > *, .link-cards > *, .checklist > *
+) {
+  --m-o: 0;
+  --m-y: 48px;
+}

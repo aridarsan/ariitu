@@ -132,6 +132,9 @@ export async function getContent() {
     faq: visible(list("faq")),
     refund: visible(list("refund")),
     daftar: visible(list("daftar")),
-    source: process.env.SHEET_ID ? "sheet" : "file",
+    // e.g. "sheet 9/9", "sheet 0/9" (sheet set but unreadable) or "csv" (no SHEET_ID). Shown in a <meta> tag.
+    source: process.env.SHEET_ID
+      ? `sheet ${TABS.filter((tab) => raw[tab].sheet).length}/${TABS.length}`
+      : "csv",
   };
 }
