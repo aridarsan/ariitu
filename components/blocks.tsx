@@ -196,6 +196,9 @@ export function Footer({ c, t }: { c: Content; t: T }) {
           <nav className="footer__col" aria-label={t("footer_ikuti", "Ikuti")}>
             <p className="mono-chip footer__head">{t("footer_ikuti", "Ikuti")}</p>
             <a href={tiktokUrl(c)} target="_blank" rel="noopener" className="footer__social"><Icon name="b-tiktok" />TikTok</a>
+            {c.profil.instagram_url && (
+              <a href={safeUrl(c.profil.instagram_url)} target="_blank" rel="noopener" className="footer__social"><Icon name="b-instagram" />Instagram</a>
+            )}
           </nav>
           <nav className="footer__col" aria-label={t("footer_jelajahi", "Jelajahi")}>
             <p className="mono-chip footer__head">{t("footer_jelajahi", "Jelajahi")}</p>

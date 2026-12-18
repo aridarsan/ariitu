@@ -54,8 +54,9 @@ function toRows(text: string): Row[] {
 async function fromSheet(tab: Tab): Promise<Row[] | null> {
   const id = process.env.SHEET_ID;
   if (!id) return null;
-  const url = `https://docs.google.com/spreadsheets/d/${encodeURIComponent(id)}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(tab)}`;
+  const url = `https://docs.google.com/spreadsheets/d/${encodeURIComponent(id)}/gviz/tq?tqx=out:csv&headers=1&sheet=${encodeURIComponent(tab)}`;
   try {
+    // headers=1: without it Google may merge the first rows into the header when a column mixes text and numbers.
     const res = await fetch(url);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const text = await res.text();

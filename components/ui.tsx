@@ -4,7 +4,7 @@ import { SPRITE } from "@/lib/sprite";
 
 const BRANDS: Record<string, string> = {
   openai: "b-openai", claude: "b-claude", gemini: "b-gemini", remotion: "b-remotion",
-  hyperframes: "b-hyperframes", perplexity: "b-perplexity", notion: "b-notion", tiktok: "b-tiktok",
+  hyperframes: "b-hyperframes", perplexity: "b-perplexity", notion: "b-notion", tiktok: "b-tiktok", instagram: "b-instagram",
 };
 
 /** Icon from the sprite: brand keys (openai, gemini, …) or line icons (megaphone, sparkles, …). */
