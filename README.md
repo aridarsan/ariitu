@@ -45,6 +45,7 @@ Kalau semua baris sebuah bagian `tampil = tidak`, bagian itu disembunyikan.
 2. Buka [vercel.com/new](https://vercel.com/new), pilih repo `ariitu`, lalu klik **Deploy**. Framework (Next.js) terdeteksi otomatis.
 3. Opsional, di **Settings → Environment Variables**:
    - `SHEET_ID` — ID Google Sheet (lihat di atas).
+   - `NEXT_PUBLIC_GA_ID` — Measurement ID Google Analytics 4 (`G-XXXXXXXXXX`). Kosong = GA tidak dimuat.
    - `NEXT_PUBLIC_SITE_URL` — alamat website final, misalnya `https://ariitu.vercel.app` atau domain sendiri. Dipakai untuk sitemap dan link preview.
 4. Domain sendiri: **Settings → Domains**.
 

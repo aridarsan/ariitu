@@ -1,3 +1,4 @@
+import { GoogleAnalytics } from "@next/third-parties/google";
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, JetBrains_Mono, Mulish } from "next/font/google";
@@ -15,6 +16,8 @@ const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["500", "800"], variab
 const sans = Mulish({ subsets: ["latin"], weight: ["400", "500", "700"], variable: "--ff-sans" });
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://ariitu.vercel.app";
+// Google Analytics 4 Measurement ID (G-XXXXXXXXXX). Empty = GA is not loaded.
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -61,6 +64,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <Motion />
         {/* Vercel Web Analytics: page views, referrers and UTM parameters (only counts on Vercel). */}
         <Analytics />
+        {GA_ID && <GoogleAnalytics gaId={GA_ID} />}
       </body>
     </html>
   );
