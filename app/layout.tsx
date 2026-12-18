@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, JetBrains_Mono, Mulish } from "next/font/google";
 import { Footer, tiktokUrl } from "@/components/blocks";
@@ -58,6 +59,8 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <main id="main">{children}</main>
         <Footer c={c} t={t} />
         <Motion />
+        {/* Vercel Web Analytics: page views, referrers and UTM parameters (only counts on Vercel). */}
+        <Analytics />
       </body>
     </html>
   );
